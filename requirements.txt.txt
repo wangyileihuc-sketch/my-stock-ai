@@ -1,0 +1,6 @@
+streamlit
+pandas
+mplfinance
+tushare
+openai
+requests

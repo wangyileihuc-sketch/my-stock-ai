@@ -1,0 +1,51 @@
+import streamlit as st
+import pandas as pd
+import tushare as ts
+from openai import OpenAI
+import sqlite3
+import mplfinance as mpf
+
+# --- 初始化与配置 ---
+# 注意：在部署到云端时，建议使用 st.secrets 保护你的 KEY
+TS_TOKEN = "你的Tushare_Token"
+AI_KEY = "你的DeepSeek_或_GPT_Key"
+
+pro = ts.pro_api(TS_TOKEN)
+client = OpenAI(api_key=AI_KEY, base_url="https://api.deepseek.com") # 以DeepSeek为例
+
+# 数据库初始化 (模拟盘)
+conn = sqlite3.connect('trade_data.db', check_same_thread=False)
+conn.execute('CREATE TABLE IF NOT EXISTS orders (code TEXT, buy_price REAL, date TEXT, status TEXT)')
+
+# --- 核心逻辑函数 ---
+def ai_analyze(news):
+    """模块1: AI 语义解析"""
+    # 此处放置我们之前写的 Prompt 逻辑
+    pass
+
+def get_realtime_filter():
+    """模块2: 市值+涨幅过滤"""
+    # 筛选 500亿以下，涨幅 3-7%
+    pass
+
+# --- Streamlit 网页布局 ---
+st.title("🍎 MacBook Air AI 选股驾驶舱")
+
+tab1, tab2, tab3 = st.tabs(["实时监控", "模拟盘回测", "复盘分析"])
+
+with tab1:
+    st.header("实时热点预警")
+    if st.button("开始全网扫描"):
+        with st.spinner("AI 正在解析全球资讯..."):
+            # 这里调用 AI 分析和量化过滤
+            st.success("发现 S 级信号：中科曙光 (603019.SH)")
+            st.toast("🚨 发现新机会！", icon="📈")
+
+with tab2:
+    st.header("K线视觉回测")
+    # 这里放置 mplfinance 绘图代码
+    st.info("手机 Safari 访问此页面可同步查看买卖标记")
+
+with tab3:
+    st.header("日/周复盘总结")
+    # AI 自动生成复盘文字
